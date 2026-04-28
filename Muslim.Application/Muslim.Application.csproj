@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Muslim.GenericService" Version="2.2.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Muslim.Data\Muslim.Data.csproj" />
+    <ProjectReference Include="..\Muslim.Domain\Muslim.Domain.csproj" />
+    <ProjectReference Include="..\D365Apis\D365Apis.csproj" />
+    <ProjectReference Include="..\PointOfSale.Integration\PointOfSale.Integration.csproj" />
+  </ItemGroup>
+
+</Project>

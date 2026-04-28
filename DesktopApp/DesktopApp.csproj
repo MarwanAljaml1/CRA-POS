@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CRA-POS</AssemblyName>
+    <Company>ConsultTik</Company>
+    <Product>CRA POS</Product>
+    <Authors></Authors>
+    <Description>Unified CRA POS desktop application for invoice management and D365 integration.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="C:\Users\localadmin\.nuget\packages\muslim.assemblyhelper\3.0.0\contentFiles\any\net6.0\AssemblyHelper-logo.ico" />
+    <Content Remove="C:\Users\MazenAlFoqaha\.nuget\packages\muslim.assemblyhelper\3.0.0\contentFiles\any\net6.0\AssemblyHelper-logo.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.9" />
+    <PackageReference Include="Muslim.AssemblyHelper" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Muslim.Application\Muslim.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="AssemblyMeta.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="main-icon.png" />
+    <None Remove="main-logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="main-icon.png" />
+    <Resource Include="main-logo.png" />
+  </ItemGroup>
+
+</Project>

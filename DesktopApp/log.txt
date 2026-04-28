@@ -1,0 +1,18 @@
+[2025-09-22 14:34:32]
+Exception Type: InvalidOperationException
+Message: Configuration class Muslim.Domain.Users.User+Configuration does not implement IEntityTypeConfiguration<User>.
+
+Call Stack Trace:
+→ Muslim.Data.EFCore.Sqlite.SqliteDbContext.OnModelCreating in SqliteDbContext.cs:line 12
+→ Muslim.ConfigureTable.DatabaseInitializer.CreateMigration
+→ Muslim.ConfigureTable.DatabaseInitializer.ApplyConfigurationIfMatchesContext
+--------------------------------------------------
+[2025-09-22 14:34:39]
+Exception Type: InvalidOperationException
+Message: Configuration class Muslim.Domain.Users.User+Configuration does not implement IEntityTypeConfiguration<User>.
+
+Call Stack Trace:
+→ Muslim.Data.EFCore.Sqlite.SqliteDbContext.OnModelCreating in SqliteDbContext.cs:line 12
+→ Muslim.ConfigureTable.DatabaseInitializer.CreateMigration
+→ Muslim.ConfigureTable.DatabaseInitializer.ApplyConfigurationIfMatchesContext
+--------------------------------------------------

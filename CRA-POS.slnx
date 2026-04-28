@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="CraBackgroundService/CraBackgroundService.csproj" Id="b6caec3f-7f22-43da-9164-8d7fad4993a8" />
+  <Project Path="D365Apis/D365Apis.csproj" />
+  <Project Path="DesktopApp/DesktopApp.csproj" />
+  <Project Path="Muslim.Application/Muslim.Application.csproj" />
+  <Project Path="Muslim.Data/Muslim.Data.csproj" />
+  <Project Path="Muslim.Domain/Muslim.Domain.csproj" />
+  <Project Path="PointOfSale.Integration/PointOfSale.Integration.csproj" Id="79b7e5aa-00f1-4c55-a8a0-76885455b232" />
+</Solution>

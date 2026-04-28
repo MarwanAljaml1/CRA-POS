@@ -1,0 +1,352 @@
+<UserControl x:Class="DesktopApp.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#17215c">
+    <UserControl.Resources>
+        <!-- Modern Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#1E1E2F"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" ShadowDepth="4" BlurRadius="16" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Button Style -->
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#6366F1"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            Content="{TemplateBinding Content}"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#5B5FF5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#4F46E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Field Container Style -->
+        <Style x:Key="FieldContainer" TargetType="Border">
+            <Setter Property="Background" Value="#2D2D3C"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <!-- Label Style -->
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#AAB2BD"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- Value Style -->
+        <Style x:Key="ValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#F9FAFB"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="24"/>
+        </Style>
+
+        <Style x:Key="WrapTextStyle" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="PaginationButtonStyle" TargetType="Button" BasedOn="{StaticResource BackButtonStyle}">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="MinWidth" Value="90"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="#1E1E2F">
+        <!-- Main Container -->
+        <Border Style="{StaticResource CardStyle}" 
+                Margin="24" 
+                Padding="32">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header Section -->
+                <Grid Grid.Row="0" Margin="0,0,0,32">
+                    <!-- Title Section -->
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Log Details" 
+                                   FontSize="28" 
+                                   FontWeight="Bold" 
+                                   Foreground="#FFFFFF"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock Text="View and paginate invoice logs" 
+                                   FontSize="14" 
+                                   Foreground="#AAB2BD"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Content Section -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="#2D2D3C"
+                            CornerRadius="8"
+                            Padding="20"
+                            Margin="0,0,16,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="Log Entries"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#FFFFFF"
+                                       Margin="0,0,0,12"/>
+
+                            <DataGrid x:Name="LogsDataGrid"
+                                      Grid.Row="1"
+                                      AutoGenerateColumns="False"
+                                      HeadersVisibility="Column"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      Background="#2D2D3C"
+                                      BorderThickness="0"
+                                      RowBackground="#1F2937"
+                                      AlternatingRowBackground="#27324A"
+                                      Foreground="#F9FAFB"
+                                      IsReadOnly="True"
+                                      SelectionMode="Single"
+                                      SelectionChanged="LogsDataGrid_SelectionChanged"
+                                      RowHeaderWidth="0">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Padding" Value="8"/>
+                                        <Setter Property="Background" Value="#1F2937"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Foreground" Value="#F9FAFB"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#374151"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#111827"/>
+                                        <Setter Property="Foreground" Value="#F9FAFB"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Padding" Value="12,8"/>
+                                    </Style>
+                                </DataGrid.Resources>
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID"
+                                                        Binding="{Binding Id}"
+                                                        Width="160"/>
+                                    <DataGridCheckBoxColumn Header="SUCCESS"
+                                                            Binding="{Binding IsSuccess}"
+                                                            Width="110"/>
+                                    <DataGridTextColumn Header="MESSAGE"
+                                                        Binding="{Binding Message}"
+                                                        Width="*"
+                                                        ElementStyle="{StaticResource WrapTextStyle}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer Grid.Column="1" 
+                                  VerticalScrollBarVisibility="Auto" 
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <!-- Log Id Field -->
+                            <Border Style="{StaticResource FieldContainer}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock Text="Log ID" 
+                                                   Style="{StaticResource LabelStyle}"/>
+                                        <Border Background="#374151" 
+                                                CornerRadius="4" 
+                                                Padding="8,4" 
+                                                HorizontalAlignment="Right">
+                                            <TextBlock Text="Primary Key" 
+                                                       FontSize="10" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#9CA3AF"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock x:Name="LogIdText" 
+                                               Style="{StaticResource ValueStyle}"
+                                               Foreground="#4F8EF7"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Invoice Id Field -->
+                            <Border Style="{StaticResource FieldContainer}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock Text="Invoice ID" 
+                                                   Style="{StaticResource LabelStyle}"/>
+                                        <Border Background="#92400E" 
+                                                CornerRadius="4" 
+                                                Padding="8,4" 
+                                                HorizontalAlignment="Right">
+                                            <TextBlock Text="Reference" 
+                                                       FontSize="10" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#F59E0B"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock x:Name="InvoiceIdText" 
+                                               Style="{StaticResource ValueStyle}"
+                                               Foreground="#F59E0B"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Status Field -->
+                            <Border Style="{StaticResource FieldContainer}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock Text="Status" 
+                                                   Style="{StaticResource LabelStyle}"/>
+                                        <Border Background="#065F46" 
+                                                CornerRadius="4" 
+                                                Padding="8,4" 
+                                                HorizontalAlignment="Right">
+                                            <TextBlock Text="Outcome" 
+                                                       FontSize="10" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#10B981"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock x:Name="StatusText" 
+                                               Style="{StaticResource ValueStyle}"
+                                               Foreground="#10B981"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Message Field -->
+                            <Border Style="{StaticResource FieldContainer}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock Text="Message" 
+                                                   Style="{StaticResource LabelStyle}"/>
+                                        <Border Background="#065F46" 
+                                                CornerRadius="4" 
+                                                Padding="8,4" 
+                                                HorizontalAlignment="Right">
+                                            <TextBlock Text="Details" 
+                                                       FontSize="10" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#10B981"/>
+                                        </Border>
+                                    </Grid>
+                                    <Border Background="#374151" 
+                                            CornerRadius="6" 
+                                            Padding="16" 
+                                            Margin="0,8,0,0">
+                                        <TextBlock x:Name="MessageText" 
+                                                   Style="{StaticResource ValueStyle}"
+                                                   Foreground="#E5E7EB"
+                                                   FontFamily="Consolas, Courier New, monospace"
+                                                   FontSize="14"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid Grid.Row="2"
+                      Margin="0,24,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               x:Name="PaginationInfoText"
+                               VerticalAlignment="Center"
+                               FontSize="14"
+                               Foreground="#AAB2BD"/>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Page Size"
+                                   Foreground="#AAB2BD"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+                        <ComboBox x:Name="PageSizeComboBox"
+                                  Width="80"
+                                  SelectedIndex="0"
+                                  SelectionChanged="PageSizeComboBox_SelectionChanged">
+                            <ComboBoxItem Content="10"/>
+                            <ComboBoxItem Content="20"/>
+                            <ComboBoxItem Content="50"/>
+                        </ComboBox>
+                        <Button x:Name="PreviousPageButton"
+                                Content="Previous"
+                                Click="PreviousPageButton_Click"
+                                Style="{StaticResource PaginationButtonStyle}"
+                                Margin="16,0,0,0"/>
+                        <Button x:Name="NextPageButton"
+                                Content="Next"
+                                Click="NextPageButton_Click"
+                                Style="{StaticResource PaginationButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+        <Button HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="10,10,0,0"
+                Width="40"
+                Height="40"
+                Click="BackButton_Click"
+                Background="Transparent"
+                BorderThickness="0">
+            <Viewbox Width="20" Height="20">
+                <Path Data="M10,0 L0,10 L10,20"
+                      Stroke="White"
+                      StrokeThickness="2"
+                      Fill="Transparent"/>
+            </Viewbox>
+        </Button>
+    </Grid>
+</UserControl>

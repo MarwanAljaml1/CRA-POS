@@ -1,0 +1,13 @@
+﻿global using AutoMapper;
+global using Microsoft.EntityFrameworkCore;
+global using Muslim.Data.Repository;
+global using Muslim.Domain.LoggerService;
+global using Muslim.Extensions;
+global using Muslim.Filter;
+global using Muslim.Filter.Enums;
+global using Muslim.Filter.Extensions;
+global using Muslim.GenericService;
+global using Muslim.Inject;
+global using Muslim.Result;
+global using Muslim.Validator;
+global using System.Linq.Expressions;
